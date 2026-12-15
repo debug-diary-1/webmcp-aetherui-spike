@@ -1,0 +1,14 @@
+{
+  "label": "noflag-159",
+  "browserVersion": "Chrome/159.0.8154.59",
+  "spike": {
+    "userAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.0.0 Safari/537.36",
+    "presence": {
+      "documentModelContext": false,
+      "navigatorModelContext": false
+    }
+  },
+  "console": [
+    "error: Failed to load resource: the server responded with a status of 404 (Not Found)"
+  ]
+}

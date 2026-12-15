@@ -1,0 +1,713 @@
+{
+  "label": "cft-159",
+  "browserVersion": "Chrome/159.0.8154.59",
+  "spike": {
+    "userAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.0.0 Safari/537.36",
+    "presence": {
+      "documentModelContext": true,
+      "navigatorModelContext": false
+    },
+    "methods": {
+      "registerTool": "function",
+      "getTools": "function",
+      "executeTool": "function",
+      "waitForToolsUntil": "undefined"
+    },
+    "handlers": {
+      "ontoolchange": true,
+      "ontoolactivated": true,
+      "ontoolcancel": true
+    },
+    "shadowControls": [
+      {
+        "tag": "ae-input",
+        "upgraded": true,
+        "inner": "input"
+      },
+      {
+        "tag": "ae-select",
+        "upgraded": true,
+        "inner": "select"
+      },
+      {
+        "tag": "ae-switch",
+        "upgraded": true,
+        "inner": "input"
+      }
+    ],
+    "lateForm": {
+      "elements": [
+        "ae-input",
+        "ae-select",
+        "ae-switch"
+      ],
+      "allDefined": true,
+      "schema": {
+        "ok": true,
+        "value": {
+          "type": "object",
+          "properties": {},
+          "required": []
+        }
+      }
+    },
+    "reannotate": {
+      "toolsWhileRemoved": {
+        "ok": true,
+        "value": [
+          "late_aether_signup",
+          "native_signup",
+          "native_two_attr",
+          "slotted_signup"
+        ]
+      },
+      "schemaAfterReadd": {
+        "ok": true,
+        "value": {
+          "type": "object",
+          "properties": {},
+          "required": []
+        }
+      }
+    },
+    "twoAttrSchema": {
+      "ok": true,
+      "value": {
+        "type": "object",
+        "properties": {
+          "email": {
+            "type": "string",
+            "description": "Email"
+          }
+        },
+        "required": [
+          "email"
+        ]
+      }
+    },
+    "declarativeTools": {
+      "ok": true,
+      "value": [
+        {
+          "name": "aether_signup",
+          "description": "Sign up with AetherUI controls.",
+          "inputSchema": {
+            "type": "object",
+            "properties": {},
+            "required": []
+          },
+          "inputSchemaType": "object",
+          "outputSchema": null,
+          "annotations": null,
+          "constructorName": "Tool",
+          "jsonStringify": "{}",
+          "spreadKeys": [],
+          "hasWindow": true,
+          "hasSource": false
+        },
+        {
+          "name": "late_aether_signup",
+          "description": "Sign up with AetherUI controls, annotated after upgrade.",
+          "inputSchema": {
+            "type": "object",
+            "properties": {},
+            "required": []
+          },
+          "inputSchemaType": "object",
+          "outputSchema": null,
+          "annotations": null,
+          "constructorName": "Tool",
+          "jsonStringify": "{}",
+          "spreadKeys": [],
+          "hasWindow": true,
+          "hasSource": false
+        },
+        {
+          "name": "native_signup",
+          "description": "Sign up with native controls.",
+          "inputSchema": {
+            "type": "object",
+            "properties": {
+              "email": {
+                "type": "string",
+                "description": "Email address to register."
+              },
+              "plan": {
+                "type": "string",
+                "anyOf": [
+                  {
+                    "type": "string",
+                    "const": "free",
+                    "title": "Free"
+                  },
+                  {
+                    "type": "string",
+                    "const": "pro",
+                    "title": "Pro"
+                  }
+                ],
+                "enum": [
+                  "free",
+                  "pro"
+                ],
+                "description": "Billing plan."
+              },
+              "newsletter": {
+                "type": "boolean",
+                "description": "Newsletter"
+              }
+            },
+            "required": [
+              "email",
+              "plan"
+            ]
+          },
+          "inputSchemaType": "object",
+          "outputSchema": null,
+          "annotations": null,
+          "constructorName": "Tool",
+          "jsonStringify": "{}",
+          "spreadKeys": [],
+          "hasWindow": true,
+          "hasSource": false
+        },
+        {
+          "name": "native_two_attr",
+          "description": "Sign up with native controls, no autosubmit.",
+          "inputSchema": {
+            "type": "object",
+            "properties": {
+              "email": {
+                "type": "string",
+                "description": "Email"
+              }
+            },
+            "required": [
+              "email"
+            ]
+          },
+          "inputSchemaType": "object",
+          "outputSchema": null,
+          "annotations": null,
+          "constructorName": "Tool",
+          "jsonStringify": "{}",
+          "spreadKeys": [],
+          "hasWindow": true,
+          "hasSource": false
+        },
+        {
+          "name": "slotted_signup",
+          "description": "Sign up with a native input slotted into a custom element.",
+          "inputSchema": {
+            "type": "object",
+            "properties": {
+              "email": {
+                "type": "string",
+                "description": "Email address to register."
+              }
+            },
+            "required": [
+              "email"
+            ]
+          },
+          "inputSchemaType": "object",
+          "outputSchema": null,
+          "annotations": null,
+          "constructorName": "Tool",
+          "jsonStringify": "{}",
+          "spreadKeys": [],
+          "hasWindow": true,
+          "hasSource": false
+        }
+      ]
+    },
+    "declarativeRuns": {
+      "native_signup": {
+        "result": {
+          "ok": true,
+          "value": "{\"received\":[[\"email\",\"ada@example.com\"],[\"plan\",\"pro\"],[\"newsletter\",\"on\"]]}"
+        },
+        "after": {
+          "formData": [
+            [
+              "email",
+              "ada@example.com"
+            ],
+            [
+              "plan",
+              "pro"
+            ],
+            [
+              "newsletter",
+              "on"
+            ]
+          ],
+          "controls": [
+            {
+              "tag": "input",
+              "name": "email",
+              "value": "ada@example.com",
+              "checked": false
+            },
+            {
+              "tag": "select",
+              "name": "plan",
+              "value": "pro"
+            },
+            {
+              "tag": "input",
+              "name": "newsletter",
+              "value": "on",
+              "checked": true
+            }
+          ]
+        }
+      },
+      "aether_signup": {
+        "result": {
+          "ok": false,
+          "error": "DataError: Failed to parse tool input arguments."
+        },
+        "after": {
+          "formData": [
+            [
+              "email",
+              ""
+            ],
+            [
+              "plan",
+              "free"
+            ]
+          ],
+          "controls": [
+            {
+              "tag": "ae-input",
+              "name": "email",
+              "value": ""
+            },
+            {
+              "tag": "ae-select",
+              "name": "plan",
+              "value": "free"
+            },
+            {
+              "tag": "ae-switch",
+              "name": "newsletter",
+              "value": "on",
+              "checked": false
+            }
+          ]
+        }
+      },
+      "late_aether_signup": {
+        "result": {
+          "ok": false,
+          "error": "DataError: Failed to parse tool input arguments."
+        },
+        "after": {
+          "formData": [
+            [
+              "email",
+              ""
+            ],
+            [
+              "plan",
+              "free"
+            ]
+          ],
+          "controls": [
+            {
+              "tag": "ae-input",
+              "name": "email",
+              "value": ""
+            },
+            {
+              "tag": "ae-select",
+              "name": "plan",
+              "value": "free"
+            },
+            {
+              "tag": "ae-switch",
+              "name": "newsletter",
+              "value": "on",
+              "checked": false
+            }
+          ]
+        }
+      }
+    },
+    "submissions": [
+      {
+        "form": "native-form",
+        "agentInvoked": true,
+        "hasRespondWith": "function"
+      },
+      {
+        "form": "aether-form",
+        "agentInvoked": true,
+        "hasRespondWith": "function"
+      },
+      {
+        "form": "slotted-form",
+        "agentInvoked": true,
+        "hasRespondWith": "function"
+      }
+    ],
+    "aetherFormElements": [
+      {
+        "tag": "ae-input",
+        "name": "email"
+      },
+      {
+        "tag": "ae-select",
+        "name": "plan"
+      },
+      {
+        "tag": "ae-switch",
+        "name": "newsletter"
+      }
+    ],
+    "aetherEmptyArgs": {
+      "result": {
+        "ok": true,
+        "value": "{\"received\":[[\"email\",\"grace@example.com\"],[\"plan\",\"free\"]]}"
+      },
+      "after": {
+        "formData": [
+          [
+            "email",
+            "grace@example.com"
+          ],
+          [
+            "plan",
+            "free"
+          ]
+        ],
+        "controls": [
+          {
+            "tag": "ae-input",
+            "name": "email",
+            "value": "grace@example.com"
+          },
+          {
+            "tag": "ae-select",
+            "name": "plan",
+            "value": "free"
+          },
+          {
+            "tag": "ae-switch",
+            "name": "newsletter",
+            "value": "on",
+            "checked": false
+          }
+        ]
+      }
+    },
+    "slotted": {
+      "described": {
+        "ok": true,
+        "value": {
+          "name": "slotted_signup",
+          "description": "Sign up with a native input slotted into a custom element.",
+          "inputSchema": {
+            "type": "object",
+            "properties": {
+              "email": {
+                "type": "string",
+                "description": "Email address to register."
+              }
+            },
+            "required": [
+              "email"
+            ]
+          },
+          "inputSchemaType": "object",
+          "outputSchema": null,
+          "annotations": null,
+          "constructorName": "Tool",
+          "jsonStringify": "{}",
+          "spreadKeys": [],
+          "hasWindow": true,
+          "hasSource": false
+        }
+      },
+      "result": {
+        "ok": true,
+        "value": "{\"received\":[[\"email\",\"ada@example.com\"]]}"
+      }
+    },
+    "formToTool": {
+      "registration": {
+        "ok": true
+      },
+      "schema": {
+        "type": "object",
+        "properties": {
+          "email": {
+            "type": "string",
+            "description": "Email address to register."
+          },
+          "plan": {
+            "type": "string",
+            "description": "Billing plan.",
+            "enum": [
+              "free",
+              "pro"
+            ]
+          },
+          "newsletter": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "email",
+          "plan"
+        ]
+      },
+      "result": {
+        "ok": true,
+        "value": "{\"submitted\":true,\"received\":[[\"email\",\"ada@example.com\"],[\"plan\",\"pro\"],[\"newsletter\",\"on\"]]}"
+      },
+      "after": {
+        "formData": [
+          [
+            "email",
+            "ada@example.com"
+          ],
+          [
+            "plan",
+            "pro"
+          ],
+          [
+            "newsletter",
+            "on"
+          ]
+        ],
+        "controls": [
+          {
+            "tag": "ae-input",
+            "name": "email",
+            "value": "ada@example.com"
+          },
+          {
+            "tag": "ae-select",
+            "name": "plan",
+            "value": "pro"
+          },
+          {
+            "tag": "ae-switch",
+            "name": "newsletter",
+            "value": "on",
+            "checked": true
+          }
+        ]
+      },
+      "invalid": {
+        "ok": true,
+        "value": "{\"submitted\":false,\"reason\":\"invalid\"}"
+      }
+    },
+    "imperative": {
+      "firstRegistration": {
+        "ok": true
+      },
+      "toolsAfterConnect": {
+        "ok": true,
+        "value": [
+          "aether_signup",
+          "late_aether_signup",
+          "native_signup",
+          "native_two_attr",
+          "set_display_name",
+          "slotted_signup"
+        ]
+      },
+      "described": {
+        "ok": true,
+        "value": {
+          "name": "set_display_name",
+          "description": "Set the display name shown on the profile panel.",
+          "inputSchema": {
+            "type": "object",
+            "properties": {
+              "displayName": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "displayName"
+            ]
+          },
+          "inputSchemaType": "object",
+          "outputSchema": null,
+          "annotations": {
+            "consequentialHint": false,
+            "debugging": false,
+            "readOnlyHint": false,
+            "untrustedContentHint": false
+          },
+          "constructorName": "Tool",
+          "jsonStringify": "{}",
+          "spreadKeys": [],
+          "hasWindow": true,
+          "hasSource": false
+        }
+      },
+      "execute": {
+        "ok": true,
+        "value": "{\"displayName\":\"Ada\"}"
+      },
+      "inputValueAfter": "Ada",
+      "secondRegistration": {
+        "ok": false,
+        "error": "InvalidStateError: Duplicate tool name"
+      },
+      "toolsAfterDisconnect": {
+        "ok": true,
+        "value": [
+          "aether_signup",
+          "late_aether_signup",
+          "native_signup",
+          "native_two_attr",
+          "slotted_signup"
+        ]
+      }
+    },
+    "outputSchema": {
+      "registration": {
+        "ok": true
+      },
+      "described": {
+        "ok": true,
+        "value": {
+          "name": "get_temperature",
+          "description": "Returns a temperature reading.",
+          "inputSchema": {
+            "type": "object",
+            "properties": {}
+          },
+          "inputSchemaType": "object",
+          "outputSchema": {
+            "type": "object",
+            "properties": {
+              "temperature": {
+                "type": "number"
+              }
+            },
+            "required": [
+              "temperature"
+            ]
+          },
+          "annotations": null,
+          "constructorName": "Tool",
+          "jsonStringify": "{}",
+          "spreadKeys": [],
+          "hasWindow": true,
+          "hasSource": false
+        }
+      },
+      "execute": {
+        "ok": true,
+        "value": "{\"temperature\":\"warm\"}"
+      }
+    },
+    "waitForToolsUntil": {
+      "ok": true,
+      "value": "<not a function>"
+    },
+    "twoAttrRun": {
+      "result": {
+        "ok": false,
+        "error": "Error: TIMEOUT executeTool native_two_attr after 5000ms"
+      },
+      "after": {
+        "formData": [
+          [
+            "email",
+            "ada@example.com"
+          ]
+        ],
+        "controls": [
+          {
+            "tag": "input",
+            "name": "email",
+            "value": "ada@example.com",
+            "checked": false
+          }
+        ]
+      }
+    },
+    "events": [
+      {
+        "type": "toolchange"
+      },
+      {
+        "type": "toolchange"
+      },
+      {
+        "type": "toolchange"
+      },
+      {
+        "type": "toolactivated",
+        "toolName": "native_signup"
+      },
+      {
+        "type": "toolactivated",
+        "toolName": "aether_signup"
+      },
+      {
+        "type": "toolactivated",
+        "toolName": "late_aether_signup"
+      },
+      {
+        "type": "toolactivated",
+        "toolName": "aether_signup"
+      },
+      {
+        "type": "toolactivated",
+        "toolName": "slotted_signup"
+      },
+      {
+        "type": "toolchange"
+      },
+      {
+        "type": "toolactivated",
+        "toolName": "aether_signup_bridged"
+      },
+      {
+        "type": "toolactivated",
+        "toolName": "aether_signup_bridged"
+      },
+      {
+        "type": "toolchange"
+      },
+      {
+        "type": "toolchange"
+      },
+      {
+        "type": "toolactivated",
+        "toolName": "set_display_name"
+      },
+      {
+        "type": "toolchange"
+      },
+      {
+        "type": "toolchange"
+      },
+      {
+        "type": "toolactivated",
+        "toolName": "get_temperature"
+      },
+      {
+        "type": "toolchange"
+      },
+      {
+        "type": "toolactivated",
+        "toolName": "native_two_attr"
+      }
+    ]
+  },
+  "console": [
+    "error: Failed to load resource: the server responded with a status of 404 (Not Found)"
+  ]
+}

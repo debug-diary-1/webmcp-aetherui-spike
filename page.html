@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><title>WebMCP x AetherUI spike</title></head>
+<body>
+<h1>WebMCP spike</h1>
+
+<form id="native-form" toolname="native_signup" tooldescription="Sign up with native controls." toolautosubmit>
+  <label>Email <input name="email" type="email" required toolparamdescription="Email address to register."></label>
+  <label>Plan
+    <select name="plan" required toolparamdescription="Billing plan.">
+      <option value="free">Free</option>
+      <option value="pro">Pro</option>
+    </select>
+  </label>
+  <label><input type="checkbox" name="newsletter"> Newsletter</label>
+  <button type="submit">Sign up</button>
+</form>
+
+<form id="aether-form" toolname="aether_signup" tooldescription="Sign up with AetherUI controls." toolautosubmit>
+  <ae-input name="email" type="email" required label="Email" toolparamdescription="Email address to register."></ae-input>
+  <ae-select name="plan" required label="Plan" toolparamdescription="Billing plan."></ae-select>
+  <ae-switch name="newsletter">Newsletter</ae-switch>
+  <ae-button type="submit">Sign up</ae-button>
+</form>
+
+<form id="slotted-form" toolname="slotted_signup" tooldescription="Sign up with a native input slotted into a custom element." toolautosubmit>
+  <field-wrap><input name="email" type="email" required toolparamdescription="Email address to register."></field-wrap>
+  <shadow-field></shadow-field>
+  <button type="submit">Sign up</button>
+</form>
+
+<form id="native-two-attr" toolname="native_two_attr" tooldescription="Sign up with native controls, no autosubmit.">
+  <label>Email <input name="email" type="email" required></label>
+  <button type="submit">Sign up</button>
+</form>
+
+<div id="panels"></div>
+<script type="module" src="./bundle.js"></script>
+</body>
+</html>

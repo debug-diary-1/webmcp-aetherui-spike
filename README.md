@@ -1,6 +1,6 @@
 # WebMCP x AetherUI spike
 
-Test page and harness behind the post "WebMCP Could Not See My Form Components".
+Test page and harness behind the post "WebMCP Registered My Form Without Its Fields".
 
 It checks what Chrome's WebMCP page-side API exposes for forms built from
 form-associated custom elements, using `@aetherui-kit/core@0.1.0`.
